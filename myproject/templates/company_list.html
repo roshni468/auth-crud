@@ -1,0 +1,69 @@
+{% extends 'master.html' %}
+
+
+{% block body %}
+<style>
+    <style>
+#customers {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#customers td, #customers th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#customers tr:nth-child(even){background-color: #f2f2f2;}
+
+#customers tr:hover {background-color: #ddd;}
+
+#customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</style>
+
+<h1>Book List</h1>
+
+
+{% comment %} {% if request.user.user_types == 'admin' %}
+    <a href="{% url 'addBookPage' %}">Add Book</a>
+{% endif %} {% endcomment %}
+    
+
+<table id="customers">
+  <tr>
+    <th>company_name</th>
+    <th>location</th>
+    <th>contact</th>
+   
+    {% comment %} {% if request.user.user_types == 'admin' %} {% endcomment %}
+    <th>Action</th>
+    {% comment %} {% endif %} {% endcomment %}
+  </tr>
+
+    {% for i in companies %}
+      <tr>
+    <td>{{i.company_name}}</td>
+    <td>{{i.location}}</td>
+    <td>{{i.contact}}</td>
+ 
+    {% comment %} {% if request.user.user_types == 'admin' %} {% endcomment %}
+    <td>
+    <a href="{% url 'edit_company' i.id %}" class="btn btn-sm btn-warning">Edit</a>
+    <a href="{% url 'delete_company' i.id %}" class="btn btn-sm btn-warning">Delate</a>
+   </td>
+    {% comment %} {% endif %} {% endcomment %}
+      </tr>
+    {% endfor %}
+    
+
+  
+</table>
+{% endblock body %}
